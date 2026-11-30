@@ -79,9 +79,15 @@ devenv test                          # treefmt, cue vet, generate, layout, schem
 </picture>
 
 CI on `main` (`.github/workflows/ci.yaml`, job `sync`) sends each repository that reads the catalog
-its view (`views.cue`: only the fields it reads, at the same paths as in `out/catalog.json`), one PR
-each from the branch `catalog/sync`, and does not wait for any of them. A change outside a
-repository's view opens no PR there (a new app's tier goes to `platform-terraform` only):
+its view:
+
+- a view (`views.cue`) holds only the fields that repository reads, at the same paths as in
+  `out/catalog.json`;
+- one PR per repository, from the branch `catalog/sync`; CI does not wait for any of them;
+- a change outside a repository's view opens no PR there: a new app's tier goes to
+  `platform-terraform` only.
+
+Merge them in this order:
 
 | Repository            | File                 | Merge                                                                |
 | --------------------- | -------------------- | -------------------------------------------------------------------- |
