@@ -1,12 +1,18 @@
 # catalog
 
-Teams and apps of the `homelab-selfuryon` org, declared once: the facts every repository must agree
-on — which teams and apps exist, who owns what, how critical an app is (`tier`), where it is in its
-life (`lifecycle`), which environments it has and where it runs. From them the other repositories
-build what a team or an app gets by default — the GitHub team, repositories and environments, OpenBao
-roles, namespaces and quotas, Argo CD objects, `CODEOWNERS` lines — and set there whatever one team or
-app needs beyond that (a bigger quota, another GitHub permission). Settings of one system never live
-here. Decision and contract: `meta/decisions.md` (2026-11-26), `meta/delivery.md` ("Catalog"), card
+Teams and apps of the `homelab-selfuryon` org, declared once. The catalog holds only the facts every
+repository must agree on:
+
+- which teams and apps exist, and who owns what;
+- how critical an app is (`tier`) and where it is in its life (`lifecycle`);
+- which environments an app has and where it runs.
+
+From these facts the other repositories build what a team or an app gets by default: the GitHub
+team, repositories and environments, OpenBao roles, namespaces and quotas, Argo CD objects,
+`CODEOWNERS` lines. Whatever one team or app needs beyond that (a bigger quota, another GitHub
+permission) is set in that system's repository; settings of one system never live here.
+
+Decision and contract: `meta/decisions.md` (2026-11-26), `meta/delivery.md` ("Catalog"), card
 `meta/catalog.md`.
 
 ## Layout
@@ -66,6 +72,11 @@ devenv test                          # treefmt, cue vet, generate, layout, schem
 ```
 
 ## After merge
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/homelab-selfuryon/meta/main/diagrams/onboarding-dark.png">
+  <img alt="A PR to catalog adds the app; catalog sync opens a PR in each consumer; they merge in order: platform-terraform (tofu apply: repository, environments, OpenBao roles), platform-components (namespaces, quotas), gitops (version files, CODEOWNERS); then the team's first PR renames the template and the first tag starts the normal release flow." src="https://raw.githubusercontent.com/homelab-selfuryon/meta/main/diagrams/onboarding-light.png">
+</picture>
 
 CI on `main` (`.github/workflows/ci.yaml`, job `sync`) sends each repository that reads the catalog
 its view (`views.cue`: only the fields it reads, at the same paths as in `out/catalog.json`), one PR
