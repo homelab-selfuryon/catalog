@@ -94,6 +94,7 @@ Merge them in this order:
 | `platform-terraform`  | `catalog.json`       | first, then `tofu apply` in `github/` and `openbao/`                 |
 | `platform-components` | `teams/catalog.json` | after the apply                                                      |
 | `gitops`              | `catalog.json`       | after the apply; also `{}` version files and CODEOWNERS (its `sync`) |
+| `.github`             | `catalog.json`       | any time; also `tiers.json`, the platform-kit release waves by tier  |
 
 The token comes from octo-sts (identity `catalog-sync`, policy in each repository's
 `.github/chainguard/`). A newer catalog updates the open PR; a manual run of the workflow on `main`

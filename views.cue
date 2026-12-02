@@ -24,4 +24,9 @@ views: {
 	gitops: {
 		apps: {for n, a in catalog.apps {(n): {team: a.team, envs: a.envs, cluster: a.cluster}}}
 	}
+
+	// scripts/tiers.sh: the Renovate preset of platform-kit release waves (tiers.json).
+	".github": {
+		apps: {for n, a in catalog.apps {(n): tier: a.tier}}
+	}
 }
